@@ -1,10 +1,16 @@
 # Laboratorio de colecciones Java
 
+## 👉 [Abrir la web](https://manelfernandezbaeza.github.io/laboratorio-colecciones-java/)
+
+**https://manelfernandezbaeza.github.io/laboratorio-colecciones-java/**
+
+Funciona en el navegador del ordenador y del móvil; no hace falta instalar nada ni tener cuenta.
+
+---
+
 Web interactiva para aprender las colecciones de Java (UF5A02 · M03 · DAM): List, Set, Map y Queue.
 
 Cada apartado es un programa corto que se ejecuta en el navegador **línea a línea**, como en el depurador de un IDE: se ven las variables, la consola, los errores y la explicación de cada paso. No hace falta instalar nada.
-
-**Abrir la web:** `index.html` (o la dirección de GitHub Pages del repositorio).
 
 ## Qué incluye
 
