@@ -1,6 +1,6 @@
 /* Página de un ejercicio de práctica para el examen */
 const EXL={
-es:{pts:'puntos',pt1:'punto',ent:'Entrada',sal:'Salida esperada',ej:'Ejemplo',copy:'Copiar',copied:'Copiado',
+es:{dif:'Dificultad',dn:['','Fácil','Media','Difícil'],ent:'Entrada',sal:'Salida esperada',ej:'Ejemplo',copy:'Copiar',copied:'Copiado',
  chk:'Comprueba tu salida',chkh:'Ejecuta tu programa en el IDE con esta entrada y pega aquí lo que imprime.',btn:'Comprobar',
  ok:'¡Correcto! Tu salida es exactamente la esperada.',empty:'Pega primero la salida de tu programa.',
  bad:(n,e,y)=>`No coincide en la línea ${n}. Se esperaba <code>${e}</code> y tu programa da <code>${y}</code>.`,
@@ -9,7 +9,7 @@ es:{pts:'puntos',pt1:'punto',ent:'Entrada',sal:'Salida esperada',ej:'Ejemplo',co
  next:'Siguiente ejercicio',prev:'Anterior',mt:'¿Seguro que quieres ver la solución?',mb:'Inténtalo primero. En el examen no tendrás ninguna solución delante: si te has atascado, mira antes las pistas o vuelve a leer el enunciado.',my:'Sí, ver la solución',mn:'Volver a intentarlo',
  r:{noset:'<b>Atención:</b> está prohibido usar Sets.',metodes:'<b>Atención:</b> los únicos métodos de listas permitidos son <code>add</code>, <code>remove</code>, <code>contains</code>, <code>indexOf</code>, <code>get</code>, <code>set</code> y <code>size</code>.',dicc:'<b>Atención:</b> este ejercicio se tiene que hacer con diccionarios (Map).'},
  note:'Las palabras de la salida (TANCAT, Total, NO ES POT…) están en catalán, como en el examen: tu programa tiene que imprimirlas igual.'},
-ca:{pts:'punts',pt1:'punt',ent:'Entrada',sal:'Sortida esperada',ej:'Exemple',copy:'Copia',copied:'Copiat',
+ca:{dif:'Dificultat',dn:['','Fàcil','Mitjana','Difícil'],ent:'Entrada',sal:'Sortida esperada',ej:'Exemple',copy:'Copia',copied:'Copiat',
  chk:'Comprova la teva sortida',chkh:'Executa el teu programa a l’IDE amb aquesta entrada i enganxa aquí el que imprimeix.',btn:'Comprova',
  ok:'Correcte! La teva sortida és exactament l’esperada.',empty:'Enganxa primer la sortida del teu programa.',
  bad:(n,e,y)=>`No coincideix a la línia ${n}. S’esperava <code>${e}</code> i el teu programa dona <code>${y}</code>.`,
@@ -21,9 +21,9 @@ ca:{pts:'punts',pt1:'punt',ent:'Entrada',sal:'Sortida esperada',ej:'Exemple',cop
 function examenPage(P){
  const L=EXL[LANG==='ca'?'ca':'es'],lg=LANG==='ca'?'ca':'es',X=EXAM.find(x=>'ex-'+x.k===st.ex.id);if(!X){P.innerHTML='';return}
  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
- const idx=EXAM.indexOf(X),nx=EXAM[idx+1],pv=EXAM[idx-1];
+ const D={1:2,2:2,3:3,4:1}[X.n]||2,idx=EXAM.indexOf(X),nx=EXAM[idx+1],pv=EXAM[idx-1];
  P.innerHTML=`<div class="exm" data-notr>
- <div class="exmh"><span class="exmp">${X.p} ${X.p===1?L.pt1:L.pts}</span>${X.r?`<div class="exmr">${L.r[X.r]}</div>`:''}</div>
+ <div class="exmh"><span class="exmp d${D}" title="${L.dif}: ${L.dn[D]}">${L.dif}: <span class="exmst">${'●'.repeat(D)}${'○'.repeat(3-D)}</span> ${L.dn[D]}</span>${X.r?`<div class="exmr">${L.r[X.r]}</div>`:''}</div>
  <div class="exms">${X.s[lg]}</div>
  ${X.ex.map((e,i)=>`<section class="exme"><h3>${L.ej} ${i+1}</h3><div class="exmio">
   <div><div class="exml">${L.ent}<button class="exmc" data-c="i${i}">${L.copy}</button></div><pre id="exI${i}">${esc(e.i)}</pre></div>
