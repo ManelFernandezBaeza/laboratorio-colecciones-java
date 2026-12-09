@@ -16,6 +16,7 @@ Cada apartado es un programa corto que se ejecuta en el navegador **línea a lí
 
 - Colecciones (I): arrays frente a colecciones, interfaces y genéricos, List, Set, recorrer y borrar mientras se recorre, la clase Collections.
 - Colecciones (II): Map y Queue.
+- Practicar para el examen: 20 ejercicios con el formato del examen (5 simulacros), con comprobación de la salida, pistas y una solución.
 - Breakpoints, ejecución paso a paso y hacia atrás, línea de tiempo y predicción de la salida.
 - Preguntas «¿Y si…?» en cada apartado, con las dudas más habituales.
 - Vista Java + pseudocódigo en los algoritmos.
@@ -37,6 +38,7 @@ El código fuente está en `src/`:
 | `teoria.js` | Los textos de «La idea» |
 | `ca.js`, `i18n.js` | Traducción al catalán |
 | `inicio.js`, `cinetren.js`, `metodos*.js` | Página de inicio y páginas especiales |
+| `examen.js`, `examen_page.js` | Ejercicios de práctica para el examen y su página |
 
 Después de cambiar algo en `src/`, genera de nuevo la web:
 
