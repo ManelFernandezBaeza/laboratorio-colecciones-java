@@ -275,6 +275,7 @@ h2{font:600 26px/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0}
 .keyi{width:22px;height:22px;flex:none;color:var(--blue);vertical-align:middle}
 .keyi circle,.keyi path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .keyi circle{fill:color-mix(in srgb,currentColor 18%,transparent)}
+nav a[aria-current] .dif{color:inherit}
 nav a[aria-current] .keyi{color:light-dark(#fff,#0f1217)}
 .part{margin:18px 6px 2px;padding:6px 10px;border-radius:8px;font:600 15px Literata,Georgia,serif;background:var(--bg);border:1px solid var(--line)}
 .part.pII{background:color-mix(in srgb,#f2b705 22%,var(--bg));border-color:color-mix(in srgb,#f2b705 60%,var(--line))}
@@ -374,6 +375,7 @@ nav a[aria-current] .dnum{background:light-dark(#fff,#0f1217);color:var(--blue)}
 .exm{max-width:900px}
 .exmh{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin:0 0 10px}
 .exmp{flex:none;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}
+.dif{font-size:11px;letter-spacing:1px;white-space:nowrap}.dif.d1{color:light-dark(#15803d,#86efac)}.dif.d2{color:light-dark(#b45309,#fbbf24)}.dif.d3{color:light-dark(#b91c1c,#fca5a5)}
 .exmst{letter-spacing:2px;font-size:13px}
 .exmp.d1{background:light-dark(#dcfce7,#0f2e1a);color:light-dark(#166534,#86efac)}
 .exmp.d2{background:light-dark(#fef3c7,#3a2e0a);color:light-dark(#92400e,#fbbf24)}
@@ -540,7 +542,7 @@ const dayOf=id=>Object.keys(DAYS).find(k=>DAYS[k].ids.includes(id));
 let DAY='';try{DAY=localStorage.getItem('colday')||''}catch(e){}
 let PROFE=false;try{PROFE=localStorage.getItem('colprofe')==='1'}catch(e){}
 const VIS=e=>PROFE||!e.prof,EXV=()=>EX.filter(VIS);
-const itemA=(e,num)=>{const d=dayOf(e.id);return `<a href="#${e.id}" data-id="${e.id}" ${KEY.has(e.id)?'data-key':''}>${num?`<span class="dnum">${num}</span>`:''}<span class="atx">${e.title}</span><span class="bdg">${KEY.has(e.id)?'<svg class="keyi" viewBox="0 0 24 24" role="img" aria-label="Clave"><title>Clave</title><circle cx="7" cy="12" r="4.6"/><path d="M11.6 12H22M18.2 12v4.2M21 12v3.2"/></svg>':''}${e.reto?'<span class="tag">reto</span>':''}${e.prof?'<span class="tag prof">profe</span>':''}${d&&!num?`<span class="tag day d-${d}" title="${DAYS[d].l}">${DAYS[d].t}</span>`:''}</span></a>`};
+const itemA=(e,num)=>{const d=dayOf(e.id);return `<a href="#${e.id}" data-id="${e.id}" ${KEY.has(e.id)?'data-key':''}>${num?`<span class="dnum">${num}</span>`:''}<span class="atx">${e.title}</span><span class="bdg">${KEY.has(e.id)?'<svg class="keyi" viewBox="0 0 24 24" role="img" aria-label="Clave"><title>Clave</title><circle cx="7" cy="12" r="4.6"/><path d="M11.6 12H22M18.2 12v4.2M21 12v3.2"/></svg>':''}${e.reto?'<span class="tag">reto</span>':''}${e.kind==='examen'?(D=>`<span class="dif d${D}" title="Dificultad: ${['','Fácil','Media','Difícil'][D]}">${'●'.repeat(D)}${'○'.repeat(3-D)}</span>`)({1:2,2:2,3:3,4:1}[+e.id.slice(-1)]||2):''}${e.prof?'<span class="tag prof">profe</span>':''}${d&&!num?`<span class="tag day d-${d}" title="${DAYS[d].l}">${DAYS[d].t}</span>`:''}</span></a>`};
 function buildNav(){navEl&&navEl.classList.toggle('day',!!DAY);$('nav').innerHTML=(DAY?`<div class="part dayh d-${DAY}">${DAYS[DAY].l} · en orden de clase</div>`+DAYS[DAY].ids.map(id=>EX.find(e=>e.id===id)).filter(e=>e&&VIS(e)).map((e,i)=>itemA(e,i+1)).join(''):groups.map((g,gi)=>(gi===0||gPart(groups[gi-1])!==gPart(g)?`<div class="part p${gPart(g)}">${gPart(g)==='EX'?'Practicar para el examen':'Colecciones ('+gPart(g)+')'}</div>`:'')+`<h3 class="${EXV().some(e=>e.group===g&&KEY.has(e.id))?'':'nokey'}">${g}</h3>`+EXV().filter(e=>e.group===g).map(e=>itemA(e)).join('')).join(''))+`<label class="profsw" title="Muestra los apartados que dan pistas directas de la actividad"><input type="checkbox" id="profe" ${PROFE?'checked':''}> Modo profesor: mostrar apartados ocultos</label>`;$('profm').innerHTML=`<label class="profsw"><input type="checkbox" id="profe2" ${PROFE?'checked':''}> Modo profesor: mostrar apartados ocultos</label>`;$('profe2').onchange=e=>$('profe').onchange(e);
   $('profe').onchange=e=>{PROFE=e.target.checked;$('profe').checked=$('profe2').checked=PROFE;try{localStorage.setItem('colprofe',PROFE?'1':'0')}catch(_){}buildNav();setOnly(navEl.classList.contains('only'));if(st.ex&&!VIS(st.ex))open('set-repetidas');else if(st.ex)document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.id===st.ex.id))};}
 const navEl=document.querySelector('nav');
