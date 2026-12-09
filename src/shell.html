@@ -385,16 +385,21 @@ nav a[aria-current] .dnum{background:light-dark(#fff,#0f1217);color:var(--blue)}
 .exmk{margin-top:10px}.exmk summary{cursor:pointer;font-weight:600;color:var(--blue)}
 .exmk p{margin:6px 0;font-size:14px;color:var(--mute)}
 .exmk textarea{width:100%;box-sizing:border-box;font-family:var(--code,monospace);font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit}
-.exmb,.exmb2{margin-top:8px;border:1px solid var(--blue);background:var(--blueSoft);color:var(--blue);border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.exmb{margin-top:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:light-dark(#fff,#0f1217);font-weight:600;font-size:15px;cursor:pointer}
 .exmv{margin-top:8px;font-size:15px;border-radius:8px}.exmv:empty{display:none}
 .exmv.ok{padding:8px 12px;background:light-dark(#dcfce7,#0f2e1a);color:light-dark(#166534,#86efac)}
 .exmv.bad{padding:8px 12px;background:light-dark(#fee2e2,#3a1414);color:light-dark(#991b1b,#fca5a5)}
 .exmn{font-size:14px;color:var(--mute);font-style:italic}
 .exmhs,.exmsol{margin:16px 0}.exmhs ol{padding-left:22px;margin:8px 0 0;font-size:15.5px;line-height:1.55}.exmhs li{margin:4px 0;list-style:none;margin-left:-22px}
-.exmsh{font-size:14px;color:var(--mute);margin:8px 0}
 .exmcode{margin-top:8px}
-.exmnx{margin-top:22px;font-size:16px}
-@media(max-width:760px){.exmio{grid-template-columns:minmax(0,1fr)}}
+.exmnav{justify-content:space-between;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.exmnav button.go{margin-left:auto}
+.exmodal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:exmf .15s ease-out}
+.exmdlg{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:6px solid light-dark(#d97706,#f59e0b);border-radius:14px;max-width:520px;width:100%;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.4);text-align:center;animation:exmp .2s ease-out}
+.exmdlg h2{margin:6px 0 10px;font:700 24px/1.25 "Source Sans 3",system-ui,sans-serif}.exmdlg p{font-size:16.5px;line-height:1.55;color:var(--mute);margin:0 0 20px}
+.exmico{font-size:52px;line-height:1}.exmdlg .vzbar{justify-content:center}
+@keyframes exmf{from{opacity:0}}@keyframes exmp{from{transform:scale(.92);opacity:0}}
+@media(max-width:760px){.exmio{grid-template-columns:minmax(0,1fr)}.exmnav button{flex:1 1 100%}.exmdlg{padding:22px 18px}.exmdlg .vzbar button{flex:1 1 100%}}
 .daysel{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
 .daysel select{flex:1;min-height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;font-weight:400;padding:0 8px}
 nav.only h3.nokey{display:none}

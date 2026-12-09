@@ -385,16 +385,21 @@ nav a[aria-current] .dnum{background:light-dark(#fff,#0f1217);color:var(--blue)}
 .exmk{margin-top:10px}.exmk summary{cursor:pointer;font-weight:600;color:var(--blue)}
 .exmk p{margin:6px 0;font-size:14px;color:var(--mute)}
 .exmk textarea{width:100%;box-sizing:border-box;font-family:var(--code,monospace);font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:inherit}
-.exmb,.exmb2{margin-top:8px;border:1px solid var(--blue);background:var(--blueSoft);color:var(--blue);border-radius:8px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.exmb{margin-top:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:light-dark(#fff,#0f1217);font-weight:600;font-size:15px;cursor:pointer}
 .exmv{margin-top:8px;font-size:15px;border-radius:8px}.exmv:empty{display:none}
 .exmv.ok{padding:8px 12px;background:light-dark(#dcfce7,#0f2e1a);color:light-dark(#166534,#86efac)}
 .exmv.bad{padding:8px 12px;background:light-dark(#fee2e2,#3a1414);color:light-dark(#991b1b,#fca5a5)}
 .exmn{font-size:14px;color:var(--mute);font-style:italic}
 .exmhs,.exmsol{margin:16px 0}.exmhs ol{padding-left:22px;margin:8px 0 0;font-size:15.5px;line-height:1.55}.exmhs li{margin:4px 0;list-style:none;margin-left:-22px}
-.exmsh{font-size:14px;color:var(--mute);margin:8px 0}
 .exmcode{margin-top:8px}
-.exmnx{margin-top:22px;font-size:16px}
-@media(max-width:760px){.exmio{grid-template-columns:minmax(0,1fr)}}
+.exmnav{justify-content:space-between;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+.exmnav button.go{margin-left:auto}
+.exmodal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;animation:exmf .15s ease-out}
+.exmdlg{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-top:6px solid light-dark(#d97706,#f59e0b);border-radius:14px;max-width:520px;width:100%;padding:26px 28px;box-shadow:0 20px 60px rgba(0,0,0,.4);text-align:center;animation:exmp .2s ease-out}
+.exmdlg h2{margin:6px 0 10px;font:700 24px/1.25 "Source Sans 3",system-ui,sans-serif}.exmdlg p{font-size:16.5px;line-height:1.55;color:var(--mute);margin:0 0 20px}
+.exmico{font-size:52px;line-height:1}.exmdlg .vzbar{justify-content:center}
+@keyframes exmf{from{opacity:0}}@keyframes exmp{from{transform:scale(.92);opacity:0}}
+@media(max-width:760px){.exmio{grid-template-columns:minmax(0,1fr)}.exmnav button{flex:1 1 100%}.exmdlg{padding:22px 18px}.exmdlg .vzbar button{flex:1 1 100%}}
 .daysel{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
 .daysel select{flex:1;min-height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;font-weight:400;padding:0 8px}
 nav.only h3.nokey{display:none}
@@ -2431,7 +2436,7 @@ es:{pts:'puntos',ent:'Entrada',sal:'Salida esperada',ej:'Ejemplo',copy:'Copiar',
  bad:(n,e,y)=>`No coincide en la línea ${n}. Se esperaba <code>${e}</code> y tu programa da <code>${y}</code>.`,
  nl:'(línea vacía)',miss:'(falta esta línea)',extra:'(sobra esta línea)',
  pista:'Pista',vpista:n=>'Ver pista '+n,sol:'Ver una solución',solh:'Inténtalo antes de mirarla. Hay más de una forma correcta de resolverlo.',hsol:'Ocultar la solución',
- next:'Siguiente ejercicio',
+ next:'Siguiente ejercicio',prev:'Anterior',mt:'¿Seguro que quieres ver la solución?',mb:'Inténtalo primero. En el examen no tendrás ninguna solución delante: si te has atascado, mira antes las pistas o vuelve a leer el enunciado.',my:'Sí, ver la solución',mn:'Volver a intentarlo',
  r:{noset:'<b>Atención:</b> está prohibido usar Sets.',metodes:'<b>Atención:</b> los únicos métodos de listas permitidos son <code>add</code>, <code>remove</code>, <code>contains</code>, <code>indexOf</code>, <code>get</code>, <code>set</code> y <code>size</code>.',dicc:'<b>Atención:</b> este ejercicio se tiene que hacer con diccionarios (Map).'},
  note:'Las palabras de la salida (TANCAT, Total, NO ES POT…) están en catalán, como en el examen: tu programa tiene que imprimirlas igual.'},
 ca:{pts:'punts',ent:'Entrada',sal:'Sortida esperada',ej:'Exemple',copy:'Copia',copied:'Copiat',
@@ -2440,13 +2445,13 @@ ca:{pts:'punts',ent:'Entrada',sal:'Sortida esperada',ej:'Exemple',copy:'Copia',c
  bad:(n,e,y)=>`No coincideix a la línia ${n}. S’esperava <code>${e}</code> i el teu programa dona <code>${y}</code>.`,
  nl:'(línia buida)',miss:'(falta aquesta línia)',extra:'(sobra aquesta línia)',
  pista:'Pista',vpista:n=>'Mostra la pista '+n,sol:'Mostra una solució',solh:'Intenta-ho abans de mirar-la. Hi ha més d’una manera correcta de resoldre-ho.',hsol:'Amaga la solució',
- next:'Exercici següent',
+ next:'Exercici següent',prev:'Anterior',mt:'Segur que vols veure la solució?',mb:'Intenta-ho primer. A l’examen no tindràs cap solució al davant: si t’has encallat, mira abans les pistes o torna a llegir l’enunciat.',my:'Sí, mostra la solució',mn:'Torna-ho a intentar',
  r:{noset:'<b>Atenció:</b> està prohibit fer servir Sets.',metodes:'<b>Atenció:</b> els únics mètodes de llistes permesos són <code>add</code>, <code>remove</code>, <code>contains</code>, <code>indexOf</code>, <code>get</code>, <code>set</code> i <code>size</code>.',dicc:'<b>Atenció:</b> aquest exercici s’ha de fer amb diccionaris (Map).'},
  note:''}};
 function examenPage(P){
  const L=EXL[LANG==='ca'?'ca':'es'],lg=LANG==='ca'?'ca':'es',X=EXAM.find(x=>'ex-'+x.k===st.ex.id);if(!X){P.innerHTML='';return}
  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
- const idx=EXAM.indexOf(X),nx=EXAM[idx+1];
+ const idx=EXAM.indexOf(X),nx=EXAM[idx+1],pv=EXAM[idx-1];
  P.innerHTML=`<div class="exm" data-notr>
  <div class="exmh"><span class="exmp">${X.p} ${L.pts}</span>${X.r?`<div class="exmr">${L.r[X.r]}</div>`:''}</div>
  <div class="exms">${X.s[lg]}</div>
@@ -2455,9 +2460,9 @@ function examenPage(P){
   <div><div class="exml">${L.sal}</div><pre>${esc(e.o)}</pre></div></div>
   <details class="exmk"><summary>${L.chk}</summary><p>${L.chkh}</p><textarea id="exT${i}" rows="4" spellcheck="false"></textarea><button class="exmb" data-k="${i}">${L.btn}</button><div class="exmv" id="exV${i}" aria-live="polite"></div></details></section>`).join('')}
  ${L.note&&X.k!=='b4'&&X.k!=='c2'&&X.k!=='d2'?`<p class="exmn">${L.note}</p>`:''}
- <div class="exmhs"><button class="exmb2" id="exH">${L.vpista(1)}</button><ol id="exHL"></ol></div>
- <div class="exmsol"><button class="exmb2" id="exS">${L.sol}</button><p class="exmsh" id="exSH" hidden>${L.solh}</p><pre class="exmcode" id="exSC" hidden>${X.sol.split('\n').map(l=>hl(l)).join('\n')}</pre></div>
- ${nx?`<p class="exmnx"><a href="#ex-${nx.k}">${L.next}: ${nx.sim}${nx.n}. ${esc(nx.t[lg])} →</a></p>`:''}
+ <div class="exmhs"><div class="vzbar"><button id="exH">${L.vpista(1)}</button></div><ol id="exHL"></ol></div>
+ <div class="exmsol"><div class="vzbar"><button id="exS">${L.sol}</button></div><pre class="exmcode" id="exSC" hidden>${X.sol.split('\n').map(l=>hl(l)).join('\n')}</pre></div>
+ <nav class="exmnav vzbar">${pv?`<button id="exPv" title="${esc(pv.t[lg])}">← ${L.prev}: ${pv.sim}${pv.n}</button>`:'<span></span>'}${nx?`<button class="go" id="exNx">${L.next}: ${nx.sim}${nx.n}. ${esc(nx.t[lg])} →</button>`:''}</nav>
  </div>`;
  P.querySelectorAll('.exmc').forEach(b=>b.onclick=()=>{const t=X.ex[+b.dataset.c.slice(1)].i;try{navigator.clipboard.writeText(t)}catch(e){}b.textContent=L.copied;setTimeout(()=>b.textContent=L.copy,1200)});
  const norm=s=>s.replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+$/,'')).join('\n').replace(/\n+$/,'').replace(/^\n+/,'');
@@ -2469,7 +2474,15 @@ function examenPage(P){
   v.className='exmv bad';v.innerHTML='✗ '+L.bad(n+1,sh(a[n])??L.extra,sh(c[n])??L.miss)});
  let hs=0;$('exH').onclick=()=>{const H=X.h[lg];if(hs<H.length){$('exHL').insertAdjacentHTML('beforeend',`<li><b>${L.pista} ${hs+1}.</b> ${H[hs]}</li>`);hs++}
   if(hs>=H.length)$('exH').hidden=true;else $('exH').textContent=L.vpista(hs+1)};
- $('exS').onclick=()=>{const o=$('exSC').hidden;$('exSC').hidden=!o;$('exSH').hidden=!o;$('exS').textContent=o?L.hsol:L.sol};
+ const showSol=v=>{$('exSC').hidden=!v;$('exS').textContent=v?L.hsol:L.sol;if(v)$('exSC').scrollIntoView({behavior:'smooth',block:'nearest'})};
+ $('exS').onclick=()=>{if(!$('exSC').hidden){showSol(false);return}
+  const M=document.createElement('div');M.className='exmodal';M.setAttribute('data-notr','');
+  M.innerHTML=`<div class="exmdlg" role="dialog" aria-modal="true" aria-labelledby="exMt"><div class="exmico">⚠️</div><h2 id="exMt">${L.mt}</h2><p>${L.mb}</p><div class="vzbar"><button class="go" id="exMn">${L.mn}</button><button id="exMy">${L.my}</button></div></div>`;
+  document.body.appendChild(M);const close=()=>{M.remove();document.removeEventListener('keydown',k);$('exS').focus()};
+  const k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
+  M.onclick=e=>{if(e.target===M)close()};$('exMn').onclick=close;$('exMy').onclick=()=>{close();showSol(true)};$('exMn').focus()};
+ if(pv)$('exPv').onclick=()=>{location.hash='ex-'+pv.k;window.scrollTo(0,0)};
+ if(nx)$('exNx').onclick=()=>{location.hash='ex-'+nx.k;window.scrollTo(0,0)};
 }
 
 /* ===== Teoría sencilla de cada ejercicio ===== */
